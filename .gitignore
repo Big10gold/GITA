@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment files and secrets: NEVER commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+google-credentials*.json
+
+# Local tooling
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Supabase local development
+supabase/.branches
+supabase/.temp
