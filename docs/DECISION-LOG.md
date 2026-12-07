@@ -44,3 +44,10 @@ Each entry records a decision, the reason for it, and its status. Entries are ne
 - **Date:** 2026-12-07
 - **Status:** Accepted
 - **Reason:** The brief forbids inventing accreditations, partnerships, testimonials, instructor credentials or statistics. Any unconfirmed detail will be marked as an editable placeholder until the owner confirms it.
+
+## D-008: Proposed colour values for the brand palette
+- **Date:** 2026-12-07
+- **Status:** **Pending owner decision**
+- **Reason:** The brief names the colours (Deep Navy, Royal Blue, Elegant Gold) but gives no codes. Proposed values: Navy `#0B1F4B`, Royal Blue `#1F4FD1`, Gold `#C9A227`, neutral grey `#F3F4F6`.
+- **Constraint:** Gold is used only for decoration and for text on navy, because gold on white fails contrast (about 2.4 : 1).
+- **Action needed:** Owner confirms the values or sends the official brand codes.

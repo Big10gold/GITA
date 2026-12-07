@@ -4,12 +4,12 @@ Last updated: 2026-12-07
 
 ## Current phase
 
-**GITA-PHASE-00: Project Discovery and Technical Foundation**
-Status: Deliverables written locally. Awaiting approval.
+**GITA-PHASE-01: Brand Identity and Design System**
+Status: Deliverables written. Awaiting approval.
 
 ## Completed phases
 
-None yet. No phase is complete until it is approved.
+- GITA-PHASE-00: Project Discovery and Technical Foundation. Approved by the owner on 2026-12-07. Tag `gita-phase-00-complete` created locally; the owner pushes it to GitHub.
 
 ## Current development status
 
@@ -22,7 +22,8 @@ None yet. No phase is complete until it is approved.
 
 - [ ] Owner's answer: GitHub owner and repository name (personal account or GITA organisation).
 - [ ] Owner's answer: which accounts sit under the owner's name versus GITA's name.
-- [ ] Owner's approval of Phase 00.
+- [ ] Owner pushes the `gita-phase-00-complete` tag to GitHub (not yet pushed).
+- [ ] Owner approval of the Phase 01 colour values (D-008) and logo concept.
 - [ ] Create the GitHub repository and push the local history.
 - [ ] Create Supabase, Vercel and Google Cloud accounts (needed from Phase 04 and Phase 08).
 
@@ -44,4 +45,4 @@ Local repository initialised with the Phase 00 commit. No tag yet, because Phase
 
 ## Next proposed activity
 
-After approval of Phase 00: begin GITA-PHASE-01, Brand Identity and Design System.
+After approval of Phase 01: begin GITA-PHASE-02, the public website foundation.

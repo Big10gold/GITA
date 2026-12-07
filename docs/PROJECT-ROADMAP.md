@@ -4,8 +4,8 @@ Each phase is taught, built, tested, documented, committed and tagged, and then 
 
 | Phase | Title | Outcome | Status |
 |---|---|---|---|
-| 00 | Project discovery and technical foundation | Environment, architecture, roadmap, local Git repository | Awaiting approval |
-| 01 | Brand identity and design system | Colours, typography, buttons, cards, forms, spacing, responsive principles | Not started |
+| 00 | Project discovery and technical foundation | Environment, architecture, roadmap, local Git repository | Approved (tag `gita-phase-00-complete`) |
+| 01 | Brand identity and design system | Colours, typography, buttons, cards, forms, spacing, responsive principles | Awaiting approval |
 | 02 | Public website foundation | Header, navigation, homepage, footer, About, Vision and Mission, Contact | Not started |
 | 03 | Course marketplace and academic structure | Departments, categories, catalogue, search, filters, course pages | Not started |
 | 04 | Database and backend foundation | Supabase connection, schema, migrations, relationships, RLS policies | Not started |

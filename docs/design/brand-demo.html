@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GITA Brand Demonstration: Phase 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---- Design tokens: change a value here and the whole page updates ---- */
+  :root {
+    --brand-navy: #0B1F4B;
+    --brand-royal: #1F4FD1;
+    --brand-gold: #C9A227;
+    --surface-white: #FFFFFF;
+    --surface-grey: #F3F4F6;
+    --text-body: #1F2937;
+    --text-muted: #4B5563;
+    --radius: 8px;
+    --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+    --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+    --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --shadow-card: 0 1px 3px rgba(11, 31, 75, 0.12), 0 4px 12px rgba(11, 31, 75, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--text-body);
+    background: var(--surface-white);
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--font-heading); color: var(--brand-navy); margin: 0 0 var(--space-4); }
+  h1 { font-size: 40px; font-weight: 800; line-height: 1.15; }
+  h2 { font-size: 24px; font-weight: 700; }
+  h3 { font-size: 18px; font-weight: 700; }
+  p { margin: 0 0 var(--space-4); color: var(--text-muted); }
+  section { padding: var(--space-12) var(--space-6); max-width: 1100px; margin: 0 auto; }
+
+  /* ---- Header / navigation ---- */
+  .site-header {
+    background: var(--brand-navy);
+    color: var(--surface-white);
+  }
+  .nav {
+    max-width: 1100px; margin: 0 auto; padding: var(--space-4) var(--space-6);
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+  }
+  .logo { font-family: var(--font-heading); font-weight: 800; font-size: 20px; color: var(--surface-white); text-decoration: none; }
+  .logo span { color: var(--brand-gold); }
+  .nav ul { list-style: none; display: flex; gap: var(--space-6); margin: 0; padding: 0; flex-wrap: wrap; }
+  .nav a { color: var(--surface-white); text-decoration: none; font-weight: 500; }
+  .nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  .nav a:focus-visible, .btn:focus-visible, .field input:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 2px; }
+
+  /* ---- Hero ---- */
+  .hero { background: var(--brand-navy); color: var(--surface-white); }
+  .hero section { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .hero h1 { color: var(--surface-white); }
+  .hero p { color: #E5E7EB; max-width: 620px; font-size: 18px; }
+  .gold-rule { width: 64px; height: 4px; background: var(--brand-gold); border-radius: 2px; margin: var(--space-4) 0 var(--space-6); }
+
+  /* ---- Buttons ---- */
+  .btn {
+    display: inline-block; font-family: var(--font-heading); font-weight: 700; font-size: 16px;
+    padding: 12px 24px; border-radius: var(--radius); border: 2px solid transparent;
+    text-decoration: none; cursor: pointer; transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--brand-royal); color: var(--surface-white); }
+  .btn-primary:hover { background: #1A43B5; }
+  .btn-outline { background: transparent; color: var(--surface-white); border-color: var(--surface-white); }
+  .btn-outline:hover { background: var(--surface-white); color: var(--brand-navy); }
+  .btn-secondary { background: var(--brand-navy); color: var(--surface-white); }
+  .btn[disabled] { background: #D1D5DB; color: #6B7280; cursor: not-allowed; transform: none; }
+  .btn-row { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; margin-top: var(--space-6); }
+
+  /* ---- Cards ---- */
+  .grid { display: grid; gap: var(--space-6); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--surface-white); border: 1px solid #E5E7EB; border-radius: var(--radius);
+    padding: var(--space-6); box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(11, 31, 75, 0.14); }
+  .card .badge { margin-bottom: var(--space-3); }
+
+  /* ---- Badges (one tint per learning model) ---- */
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+  }
+  .badge-live { background: #DBEAFE; color: #1E3A8A; }
+  .badge-self { background: #E0E7FF; color: #3730A3; }
+  .badge-hybrid { background: #E6F4EA; color: #14532D; }
+  .badge-corp { background: #FEF3C7; color: #78350F; }
+
+  /* ---- Forms ---- */
+  .form-card { max-width: 480px; background: var(--surface-grey); padding: var(--space-8); border-radius: var(--radius); }
+  .field { margin-bottom: var(--space-4); }
+  .field label { display: block; font-weight: 600; color: var(--brand-navy); margin-bottom: var(--space-2); font-size: 14px; }
+  .field input {
+    width: 100%; font: inherit; padding: 12px var(--space-4); border-radius: var(--radius);
+    border: 1px solid #9CA3AF; background: var(--surface-white); color: var(--text-body);
+  }
+  .field input:focus-visible { border-color: var(--brand-royal); }
+  .field.error input { border: 2px solid #B91C1C; }
+  .field .msg { font-size: 13px; margin-top: var(--space-2); color: var(--text-muted); }
+  .field.error .msg { color: #B91C1C; font-weight: 600; }
+  .field input[disabled] { background: #E5E7EB; color: #6B7280; }
+
+  /* ---- Footer ---- */
+  .site-footer { background: var(--brand-navy); color: #E5E7EB; }
+  .site-footer section { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+  .site-footer p { color: #E5E7EB; margin: 0; }
+  .site-footer .gold { color: var(--brand-gold); }
+
+  /* ---- Swatches ---- */
+  .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .swatch { border-radius: var(--radius); overflow: hidden; border: 1px solid #E5E7EB; background: var(--surface-white); }
+  .swatch .chip { height: 80px; }
+  .swatch .info { padding: var(--space-3); font-size: 14px; }
+  .swatch .info strong { display: block; color: var(--brand-navy); font-family: var(--font-heading); }
+  .swatch code { font-size: 13px; color: var(--text-muted); }
+
+  .band { background: var(--surface-grey); }
+  .band section { max-width: 1100px; }
+
+  @media (max-width: 639px) {
+    h1 { font-size: 30px; }
+    .nav ul { gap: var(--space-4); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="logo" href="#">Golden IT <span>Academy</span></a>
+    <ul>
+      <li><a href="#">Courses</a></li>
+      <li><a href="#">Departments</a></li>
+      <li><a href="#">Learning options</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <section>
+    <p style="color: var(--brand-gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 14px;">Learn. Innovate. Excel.</p>
+    <h1>Build Skills. Unlock Opportunities. Shape the Future.</h1>
+    <div class="gold-rule" aria-hidden="true"></div>
+    <p>At Golden IT Academy, we equip individuals and organisations with practical technology and digital skills for today's evolving world.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#">Explore Courses</a>
+      <a class="btn btn-outline" href="#">Start Learning</a>
+    </div>
+  </section>
+</div>
+
+<section>
+  <h2>1. Colour palette</h2>
+  <p>Each swatch is a design token. Text colours shown on white must meet the contrast rules in DESIGN-SYSTEM.md.</p>
+  <div class="swatches">
+    <div class="swatch"><div class="chip" style="background: var(--brand-navy)"></div><div class="info"><strong>Deep Navy</strong><code>#0B1F4B</code><br>Primary</div></div>
+    <div class="swatch"><div class="chip" style="background: var(--brand-royal)"></div><div class="info"><strong>Royal Blue</strong><code>#1F4FD1</code><br>Secondary</div></div>
+    <div class="swatch"><div class="chip" style="background: var(--brand-gold)"></div><div class="info"><strong>Elegant Gold</strong><code>#C9A227</code><br>Accent (decorative)</div></div>
+    <div class="swatch"><div class="chip" style="background: var(--surface-grey)"></div><div class="info"><strong>Light Grey</strong><code>#F3F4F6</code><br>Surface</div></div>
+  </div>
+</section>
+
+<div class="band">
+<section>
+  <h2>2. Typography</h2>
+  <p>Headings use Plus Jakarta Sans. Body text uses Inter.</p>
+  <h1 style="font-size: 36px;">Heading one in Plus Jakarta Sans</h1>
+  <h2>Heading two for section titles</h2>
+  <h3>Heading three for card titles</h3>
+  <p>Body text in Inter. Clear, readable and comfortable on small screens. Learners will spend long sessions reading lesson notes, so comfortable line spacing matters.</p>
+</section>
+</div>
+
+<section>
+  <h2>3. Buttons</h2>
+  <p>Primary for the main action, outline for secondary actions, and a disabled state so users can see when an action is unavailable.</p>
+  <div class="btn-row" style="background: var(--surface-grey); padding: var(--space-6); border-radius: var(--radius);">
+    <a class="btn btn-primary" href="#">Primary</a>
+    <a class="btn btn-secondary" href="#">Secondary</a>
+    <button class="btn btn-primary" disabled>Disabled</button>
+  </div>
+</section>
+
+<div class="band">
+<section>
+  <h2>4. Cards and learning models</h2>
+  <p>Each learning model has its own badge colour, so learners recognise them quickly.</p>
+  <div class="grid">
+    <article class="card">
+      <span class="badge badge-live">Live Online</span>
+      <h3>Live Online Training</h3>
+      <p>Scheduled classes with instructors.</p>
+      <a class="btn btn-primary" href="#">View schedule</a>
+    </article>
+    <article class="card">
+      <span class="badge badge-self">Self-Paced</span>
+      <h3>Self-Paced Learning</h3>
+      <p>Recorded courses you access at your convenience.</p>
+      <a class="btn btn-primary" href="#">Browse courses</a>
+    </article>
+    <article class="card">
+      <span class="badge badge-hybrid">Hybrid</span>
+      <h3>Hybrid Learning</h3>
+      <p>Recorded lessons combined with live sessions and mentoring.</p>
+      <a class="btn btn-primary" href="#">Learn more</a>
+    </article>
+  </div>
+</section>
+</div>
+
+<section>
+  <h2>5. Forms</h2>
+  <p>Labels sit above fields. Errors are shown in red text with a message, not only by colour.</p>
+  <form class="form-card" onsubmit="return false;">
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" type="text" value="">
+    </div>
+    <div class="field error">
+      <label for="email">Email address</label>
+      <input id="email" type="email" value="not-an-email" aria-describedby="email-msg">
+      <div class="msg" id="email-msg">Please enter a valid email address.</div>
+    </div>
+    <div class="field">
+      <label for="closed">Organisation (not editable)</label>
+      <input id="closed" type="text" value="" disabled>
+    </div>
+    <button class="btn btn-primary" type="submit">Submit enquiry</button>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <section>
+    <p><span class="gold">Golden IT Academy (GITA)</span>. Ilorin, Kwara State, Nigeria.</p>
+    <p style="margin-top: var(--space-2); font-size: 14px;">Brand demonstration for Phase 01. Contact details and institutional information are placeholders until confirmed by the owner.</p>
+  </section>
+</footer>
+
+</body>
+</html>
